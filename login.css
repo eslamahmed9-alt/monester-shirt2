@@ -1,0 +1,14 @@
+div{color: rgb(241, 240, 245);
+border-style: double; 
+border-color: black;
+text-align: center;
+ width: fit-content;
+padding: 5px;
+border-radius: 15px;
+margin:  20px auto;
+font-family: monospace;}
+body{background-image:url('/mon.jpeg') ;
+background-size: cover;
+background-repeat: no-repeat;}
+button{background-color: transparent;
+color: #00ff00;}

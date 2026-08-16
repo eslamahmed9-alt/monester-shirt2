@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap"
+      rel="stylesheet"
+    />
+    <title>Checkout - Monester Shirts</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+      }
+
+      /* Header Style Matching Your Site */
+      .header {
+        background-color: #009a00; /* */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        font-family: "UnifrakturMaguntia", cursive; /*[cite: 2] */
+        color: white;
+      }
+
+      .header img {
+        border-radius: 8px;
+      }
+
+      /* Checkout Container */
+      .checkout-container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        border: 3px solid #009a00;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .checkout-container h2 {
+        text-align: center;
+        color: #004d00;
+        margin-bottom: 20px;
+      }
+
+      /* Form Controls */
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #333;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        box-sizing: border-box;
+        font-size: 14px;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: #009a00;
+        outline: none;
+      }
+
+      /* Order Summary Box */
+      .order-summary {
+        background-color: #e8f5e9;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #009a00;
+        margin-bottom: 20px;
+      }
+
+      .order-summary h3 {
+        margin-top: 0;
+        color: #004d00;
+      }
+
+      /* Submit Button */
+      .btn-submit {
+        width: 100%;
+        background-color: #25d366; /* WhatsApp Green */
+        color: white;
+        padding: 12px;
+        border: 2px solid black;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .btn-submit:hover {
+        background-color: #128c7e;
+      }
+
+      /* ================= MOBILE RESPONSIVE STYLES ================= */
+      * {
+        box-sizing: border-box;
+      }
+      html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      @media (max-width: 768px) {
+        .header {
+          flex-wrap: wrap;
+          justify-content: center;
+          text-align: center;
+          padding: 10px;
+          gap: 8px;
+        }
+        .header img {
+          width: 70px;
+          height: auto;
+        }
+        .header h1 {
+          font-size: 20px;
+          margin: 5px 0;
+          order: 1;
+          flex-basis: 100%;
+        }
+        .header a {
+          order: 2;
+        }
+
+        .checkout-container {
+          margin: 15px 10px;
+          padding: 18px;
+        }
+        .checkout-container h2 {
+          font-size: 20px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+          font-size: 16px; /* prevents iOS zoom on focus */
+        }
+
+        .btn-submit {
+          font-size: 16px;
+          padding: 14px;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .checkout-container {
+          margin: 10px 6px;
+          padding: 14px;
+        }
+        .checkout-container h2 {
+          font-size: 18px;
+        }
+      }
+      /* =============================================================== */
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <div class="header">
+      <img src="mon.jpeg" alt="logo" width="100" height="50" />
+      <h1>Monester shirt</h1>
+      <a href="/index.html"><button class="log" style="color: white; background-color:#00a000; border: 2px solid black; padding: 5px 10px; border-radius: 8px; cursor: pointer;">الرئيسية</button></a>
+    </div>
+
+    <!-- Checkout Section -->
+    <div class="checkout-container">
+      <h2>إتمام الطلب (Checkout)</h2>
+
+      <!-- ملخص المنتج -->
+      <div class="order-summary">
+        <h3>ملخص الطلب</h3>
+        <p><strong>المنتج:</strong> <span id="productName">-</span></p>
+        <p><strong>الاستايل:</strong> <span id="productStyle">-</span></p>
+        <p><strong>السعر:</strong> <span id="productPrice">-</span></p>
+      </div>
+
+      <!-- نموذج البيانات -->
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label for="name">الاسم بالكامل:</label>
+          <input type="text" id="name" required placeholder="أدخل اسمك الثلاثي" />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">رقم الهاتف:</label>
+          <input type="tel" id="phone" required placeholder="01XXXXXXXXX" />
+        </div>
+
+        <div class="form-group">
+          <label for="address">العنوان بالتفصيل (المحافظة / المدينة / الشارع):</label>
+          <textarea id="address" rows="3" required placeholder="أدخل عنوانك بالتفصيل لضمان وصول الشحنة"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="size">المقاس المطلوب:</label>
+          <select id="size" required>
+            <option value="">إختر المقاس</option>
+            <option value="Medium (M)">Medium (M)</option>
+            <option value="Large (L)">Large (L)</option>
+            <option value="X-Large (XL)">X-Large (XL)</option>
+            <option value="XX-Large (2XL)">XX-Large (2XL)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="quantity">الكمية:</label>
+          <input type="number" id="quantity" value="1" min="1" required />
+        </div>
+
+        <button type="button" class="btn-submit" onclick="sendToWhatsApp()">
+          تأكيد الطلب عبر الواتساب 💬
+        </button>
+      </form>
+    </div>
+
+    <!-- Script to send details directly to WhatsApp -->
+    <script>
+      // قراءة بيانات المنتج من رابط الصفحة (اللي بيتبعت من الصفحة الرئيسية)
+      const urlParams = new URLSearchParams(window.location.search);
+      const productName = urlParams.get("product") || "غير محدد";
+      const productStyle = urlParams.get("style") || "غير محدد";
+      const productPrice = urlParams.get("price") || "غير محدد";
+
+      document.getElementById("productName").textContent = productName;
+      document.getElementById("productStyle").textContent = productStyle;
+      document.getElementById("productPrice").textContent =
+        productPrice !== "غير محدد" ? `$${productPrice}` : productPrice;
+
+      function sendToWhatsApp() {
+        const phoneNum = "201515996048"; // الرقم المطلوب تحويل البيانات عليه
+
+        const name = document.getElementById("name").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const address = document.getElementById("address").value.trim();
+        const size = document.getElementById("size").value;
+        const quantity = document.getElementById("quantity").value;
+
+        if (!name || !phone || !address || !size) {
+          alert("برجاء إكمال جميع البيانات المطلوبة!");
+          return;
+        }
+
+        // حساب الإجمالي (السعر × الكمية)
+        const unitPrice = parseFloat(productPrice);
+        const total = !isNaN(unitPrice) ? (unitPrice * parseInt(quantity)).toFixed(2) : "غير محدد";
+
+        // صياغة الرسالة
+        const message = `*طلب جديد من Monester Shirt* 👕%0A%0A` +
+          `*المنتج:* ${encodeURIComponent(productName)}%0A` +
+          `*الاستايل:* ${encodeURIComponent(productStyle)}%0A` +
+          `*سعر القطعة:* ${encodeURIComponent(productPrice)}$%0A` +
+          `*الاسم:* ${encodeURIComponent(name)}%0A` +
+          `*رقم الهاتف:* ${encodeURIComponent(phone)}%0A` +
+          `*العنوان:* ${encodeURIComponent(address)}%0A` +
+          `*المقاس:* ${encodeURIComponent(size)}%0A` +
+          `*الكمية:* ${encodeURIComponent(quantity)}%0A` +
+          `*الإجمالي:* ${encodeURIComponent(total)}$%0A%0A` +
+          `شكراً لك!`;
+
+        // فتح رابط الواتساب
+        const whatsappUrl = `https://wa.me/${phoneNum}?text=${message}`;
+        window.open(whatsappUrl, "_blank");
+      }
+    </script>
+  </body>
+</html>
